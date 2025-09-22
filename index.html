@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShakeMax Pro - شيكر البروتين الذكي الثوري</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #2c3e50;
+            --accent-color: #f39c12;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-orange: #fff4f0;
+            --gradient-primary: linear-gradient(135deg, #ff6b35, #f39c12);
+            --gradient-secondary: linear-gradient(135deg, #2c3e50, #34495e);
+            --gradient-accent: linear-gradient(135deg, #ff9500, #ff6b35);
+            --shadow-soft: 0 10px 40px rgba(255, 107, 53, 0.15);
+            --shadow-hover: 0 20px 60px rgba(255, 107, 53, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            overflow-x: hidden;
+            background: #fafafa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: calc(200px + 100%) 0; }
+        }
+
+        @keyframes bubbles {
+            0%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+            50% { opacity: 1; transform: scale(1) translateY(-20px); }
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #2c3e50 !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary-custom {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            color: white;
+        }
+
+        .btn-primary-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary-custom:hover::before {
+            left: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ff6b35" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23f39c12" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ff6b35" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="%23f39c12" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="%23ff6b35" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 107, 53, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 15%;
+            animation-delay: -2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: -4s;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 107, 53, 0.2);
+            animation: bubbles 4s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-cta {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 1s ease-out 0.4s both;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(255, 107, 53, 0.6);
+            color: white;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .trust-badges {
+            background: white;
+            padding: 2rem 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .trust-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .trust-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #fff4f0 0%, #f8f9fa 100%);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover .step-number {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .step-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .step-card:hover .step-image {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 6rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .benefit-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #fff4f0, #f8f9fa);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .testimonial-stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: #555;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+
+        .author-info h5 {
+            margin: 0;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .author-info small {
+            color: #666;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 6rem 0;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .pricing-card:hover::before {
+            left: 100%;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .price-tag {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-old {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .price-save {
+            background: var(--success-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            border: none;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(44, 62, 80, 0.4);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(44, 62, 80, 0.6);
+            color: white;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .guarantee-items {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .guarantee-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .guarantee-item i {
+            color: var(--success-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--gradient-primary);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            transform: scale(0);
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-hover);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .fab.show {
+            transform: scale(1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .feature-card {
+                padding: 2rem;
+            }
+            
+            .step-image {
+                height: 200px;
+            }
+            
+            .guarantee-items {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-bolt me-2"></i>Shaker Bottle
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">المميزات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">كيف يعمل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#benefits">الفوائد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">آراء العملاء</a>
+                    </li>
+                </ul>
+                <a href="#order" class="btn btn-primary-custom">اطلب الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <!-- Add bubbles for drink effect -->
+            <div class="bubble" style="width: 10px; height: 10px; top: 30%; left: 20%; animation-delay: 0s;"></div>
+            <div class="bubble" style="width: 15px; height: 15px; top: 70%; right: 25%; animation-delay: -1s;"></div>
+            <div class="bubble" style="width: 8px; height: 8px; bottom: 40%; left: 60%; animation-delay: -2s;"></div>
+        </div>
+        
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            خلاط البروتين الذكي
+                            <span class="d-block" style="color: #ff6b35;">Shaker Bottle</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            اكتشف مستقبل تحضير المشروبات البروتينية! خلاط إلكتروني متطور بتقنية الخلط الذكي والتحكم بالحرارة لمذاق مثالي في كل مرة
+                        </p>
+                        <button class="btn hero-cta" onclick="scrollToOrder()">
+                            <i class="fas fa-bolt me-2"></i>
+                            احصل عليه الآن  
+                        </button>
+                        <!-- <div class="mt-4">
+                            <small class="text-white-50">
+                                <i class="fas fa-check-circle me-1"></i> شحن مجاني
+                                <i class="fas fa-check-circle me-1 ms-3"></i> ضمان سنة كاملة
+                                <i class="fas fa-check-circle me-1 ms-3"></i> دفع عند الاستلام
+                            </small>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <img src="https://i.pinimg.com/1200x/18/9f/8f/189f8fc35d9cdd2d62ec98146c873d71.jpg" 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <div class="trust-item">
+                        <i class="fas fa-certificate trust-icon"></i>
+                        <h6 class="fw-bold">معتمد عالمياً</h6>
+                        <small class="text-muted">آمن 100%</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item">
+                        <i class="fas fa-award trust-icon"></i>
+                        <h6 class="fw-bold">جائزة الابتكار</h6>
+                        <small class="text-muted">2024</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item">
+                        <i class="fas fa-users trust-icon"></i>
+                        <h6 class="fw-bold">+25,000 رياضي</h6>
+                        <small class="text-muted">راضٍ</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item">
+                        <i class="fas fa-star trust-icon"></i>
+                        <h6 class="fw-bold">تقييم 4.8/5</h6>
+                        <small class="text-muted">من 8,547 تقييم</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title animate-on-scroll">لماذا يختار  الناس Shaker Bottle ؟</h2>
+                    <p class="section-subtitle animate-on-scroll">تقنية متطورة مدعومة بأحدث الأبحاث الرياضية لأفضل تجربة خلط وتحضير</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card animate-on-scroll">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">خلط إلكتروني ذكي</h4>
+                        <p class="text-muted">
+                            محرك قوي 15000 دورة/دقيقة يخلط البروتين بشكل مثالي دون كتل مع 5 سرعات قابلة للتعديل
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card animate-on-scroll">
+                        <div class="feature-icon">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">تحكم بالحرارة</h4>
+                        <p class="text-muted">
+                            تسخين وتبريد ذكي من 5-60°م مع شاشة LED لضبط الحرارة المثالية لمشروبك المفضل
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card animate-on-scroll">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">تطبيق ذكي</h4>
+                        <p class="text-muted">
+                            تحكم عبر البلوتوث، وصفات مخصصة، تتبع التغذية، وبرامج تدريب من مدربين محترفين
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card animate-on-scroll">
+                        <div class="feature-icon">
+                            <i class="fas fa-battery-full"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">بطارية قوية</h4>
+                        <p class="text-muted">
+                            بطارية ليثيوم تدوم 30 يوم، شحن سريع USB-C، ومقاومة للماء IP67 لاستخدام آمن
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title animate-on-scroll">كيف تحصل على مشروب بروتين مثالي؟</h2>
+                    <p class="section-subtitle animate-on-scroll">3 خطوات بسيطة لمشروب بروتين بدون كتل في 30 ثانية</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="step-card animate-on-scroll">
+                        <div class="step-number">1</div>
+                        <img src="https://i.pinimg.com/1200x/07/95/d6/0795d690e486cb14d78345b467022711.jpg" 
+                             alt="إضافة المكونات" class="step-image">
+                        <h4 class="fw-bold mb-3">أضف المكونات</h4>
+                        <p class="text-muted">
+                            أضف الماء أو الحليب، ثم البروتين والمكملات الأخرى. السعة الكبيرة 700ml تكفي لأكبر الحصص
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="step-card animate-on-scroll">
+                        <div class="step-number">2</div>
+                        <img src="https://i.pinimg.com/1200x/12/f2/32/12f232fad4debbaad43618b0a558ec74.jpg" 
+                             alt="تشغيل الجهاز" class="step-image">
+                        <h4 class="fw-bold mb-3">اخلط المكونات</h4>
+                        <p class="text-muted">
+                            اختر من 8 برامج مختلفة: بروتين، كرياتين، مشروب طاقة، سموثي، أو استخدم التطبيق للتحكم الكامل
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="step-card animate-on-scroll">
+                        <div class="step-number">3</div>
+                        <img src="https://i.pinimg.com/736x/a8/64/60/a864602aaaefa0608bc13761ac3c32a3.jpg" 
+                             alt="النتيجة النهائية" class="step-image">
+                        <h4 class="fw-bold mb-3">استمتع بالمذاق</h4>
+                        <p class="text-muted">
+                            في 30 ثانية ستحصل على مشروب كريمي ولذيذ بدون كتل. درجة حرارة مثالية وقوام ناعم
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title text-white animate-on-scroll">فوائد حقيقية ستشعر بها</h2>
+                    <p class="section-subtitle text-white-50 animate-on-scroll">مدعوم بأحدث الأبحاث العلمية في التغذية الرياضية</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="benefit-card animate-on-scroll">
+                        <img src="https://i.pinimg.com/1200x/77/05/2d/77052d902becb9f74fb752c9141a290b.jpg" 
+                             alt="امتصاص أفضل" class="benefit-image">
+                        <h5 class="fw-bold mb-2 text-white">امتصاص أفضل بنسبة 40%</h5>
+                        <p class="text-white-50 small">الخلط المثالي يحسن الهضم والامتصاص</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="benefit-card animate-on-scroll">
+                        <img src="https://i.pinimg.com/1200x/77/05/2d/77052d902becb9f74fb752c9141a290b.jpg" 
+                             alt="وقت أقل" class="benefit-image">
+                        <h5 class="fw-bold mb-2 text-white">وفر 5 دقائق يومياً</h5>
+                        <p class="text-white-50 small">خلط سريع وتنظيف ذاتي</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="benefit-card animate-on-scroll">
+                        <img src="https://i.pinimg.com/1200x/77/05/2d/77052d902becb9f74fb752c9141a290b.jpg" 
+                             alt="مذاق أفضل" class="benefit-image">
+                        <h5 class="fw-bold mb-2 text-white">مذاق مميز</h5>
+                        <p class="text-white-50 small">لا مزيد من الكتل أو المذاق المطاطي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title animate-on-scroll">ماذا يقول الرياضيون؟</h2>
+                    <div class="text-center mb-4">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="ms-2 text-muted">4.8/5 من 8,547 تقييم</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card animate-on-scroll">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "كنت أواجه مشكلة مع الكتل في البروتين دائماً. ShakeMax حل المشكلة تماماً! مشروب ناعم ولذيذ في كل مرة. أنصح كل رياضي بتجربته."
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="https://images.pexels.com/photos/1239288/pexels-photo-1239288.jpeg?auto=compress&cs=tinysrgb&w=60&h=60&dpr=1" 
+                                 alt="أحمد محمد" class="author-avatar">
+                            <div class="author-info">
+                                <h5>أحمد محمد</h5>
+                                <small>مدرب شخصي</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card animate-on-scroll">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "الجهاز عملي جداً! استخدمه في الجيم وفي البيت. البطارية تدوم طويلاً والتطبيق مليء بالوصفات المفيدة. استثمار ممتاز!"
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=60&h=60&dpr=1" 
+                                 alt="سارة أحمد" class="author-avatar">
+                            <div class="author-info">
+                                <h5>سارة أحمد</h5>
+                                <small>كوتش تغذية</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card animate-on-scroll">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "أفضل شراء قمت به! لاعب كمال أجسام ومهتم بالتفاصيل. الجهاز يخلط كل شيء بشكل مثالي. حتى الكرياتين أصبح يذوب تماماً!"
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="https://images.pexels.com/photos/1181562/pexels-photo-1181562.jpeg?auto=compress&cs=tinysrgb&w=60&h=60&dpr=1" 
+                                 alt="خالد عبدالله" class="author-avatar">
+                            <div class="author-info">
+                                <h5>خالد عبدالله</h5>
+                                <small>لاعب كمال أجسام</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing & Order -->
+    <!-- <section id="order" class="pricing">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title text-white animate-on-scroll">جاهز لثورة في تحضير البروتين؟</h2>
+                    <p class="section-subtitle text-white-50 animate-on-scroll">انضم لأكثر من 25,000 رياضي واكتشف الفرق الحقيقي</p>
+                    
+                    <div class="pricing-card animate-on-scroll">
+                        <div class="price-tag">199 ريال</div>
+                        <div class="price-old">399 ريال</div>
+                        <div class="price-save">وفر 200 ريال - عرض محدود!</div>
+                        
+                        <button class="btn order-btn" onclick="showOrderModal()">
+                            <i class="fas fa-bolt me-2"></i>
+                            اطلب الآن واحصل على شحن مجاني
+                        </button>
+                        
+                        <div class="guarantee-items">
+                            <div class="guarantee-item">
+                                <i class="fas fa-shipping-fast"></i>
+                                <span>شحن سريع 24-48 ساعة</span>
+                            </div>
+                            <div class="guarantee-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>ضمان سنة كاملة</span>
+                            </div>
+                            <div class="guarantee-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>دفع عند الاستلام</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <small class="text-white-50">
+                                💳 نقبل: فيزا، ماستركارد، مدى، STC Pay، ودفع عند الاستلام
+                            </small>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <small class="text-warning">
+                                ⚡ بقي 15 جهاز فقط بهذا السعر المخفض!
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <div class="footer-brand">
+                        <i class="fas fa-bolt me-2"></i>Shaker Bottle
+                    </div>
+                    <p class="text-light mb-4">
+                        خلاط البروتين الذكي الأكثر تطوراً في المنطقة العربية
+                    </p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6 class="text-white">خدمة العملاء</h6>
+                            <p class="text-light small">متاحة 24/7</p>
+                            <p class="text-light small">support@shakemaxpro.com</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-white">الضمان</h6>
+                            <p class="text-light small">ضمان شامل لمدة سنة كاملة</p>
+                            <p class="text-light small">استبدال مجاني للعيوب</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-white">الشحن</h6>
+                            <p class="text-light small">مجاني لجميع أنحاء المملكة</p>
+                            <p class="text-light small">توصيل خلال 24-48 ساعة</p>
+                        </div>
+                    </div>
+                    <hr class="border-secondary">
+                    <!-- <p class="text-muted small">
+                        © 2024 Shaker Bottle جميع الحقوق محفوظة. | صنع بحب في المملكة العربية السعودية
+                    </p> -->
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <!-- <div class="fab" id="fab" onclick="scrollToOrder()">
+        <i class="fas fa-shopping-cart"></i>
+    </div> -->
+
+    <!-- Order Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 20px; border: none;">
+                <div class="modal-header" style="background: var(--gradient-primary); color: white; border-radius: 20px 20px 0 0;">
+                    <h5 class="modal-title">
+                        <i class="fas fa-bolt me-2"></i>طلب Shaker Bottle
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <div class="mb-4">
+                        <i class="fas fa-bolt" style="font-size: 3rem; color: var(--primary-color);"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">شكراً لاختيارك Shaker Bottle</h4>
+                    <p class="text-muted mb-4">
+                        سيتم توجيهك لصفحة الدفع الآمنة لإتمام طلبك والاستفادة من:
+                    </p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded">
+                                <i class="fas fa-percentage text-success"></i>
+                                <small class="d-block fw-bold">خصم 50%</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded">
+                                <i class="fas fa-shipping-fast text-primary"></i>
+                                <small class="d-block fw-bold">شحن مجاني</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded">
+                                <i class="fas fa-shield-alt text-warning"></i>
+                                <small class="d-block fw-bold">ضمان سنة</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded">
+                                <i class="fas fa-mobile-alt text-info"></i>
+                                <small class="d-block fw-bold">تطبيق مجاني</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center border-0">
+                    <button type="button" class="btn btn-primary-custom btn-lg px-5" data-bs-dismiss="modal">
+                        متابعة الطلب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Loading Animation
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const progressBar = document.getElementById('progressBar');
+            const fab = document.getElementById('fab');
+            
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Progress bar
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + '%';
+            
+            // Floating action button
+            if (window.scrollY > 500) {
+                fab.classList.add('show');
+            } else {
+                fab.classList.remove('show');
+            }
+        });
+
+        // Smooth scrolling
+        function scrollToOrder() {
+            document.getElementById('order').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add bubble effects
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.style.width = Math.random() * 15 + 5 + 'px';
+            bubble.style.height = bubble.style.width;
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.top = Math.random() * 100 + '%';
+            bubble.style.animationDelay = Math.random() * 4 + 's';
+            return bubble;
+        }
+
+        // Add bubbles to hero section
+        const heroSection = document.querySelector('.hero-section');
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => {
+                heroSection.appendChild(createBubble());
+            }, i * 300);
+        }
+
+        // Remove bubbles after animation
+        setInterval(() => {
+            const bubbles = document.querySelectorAll('.bubble');
+            bubbles.forEach(bubble => {
+                if (bubble.style.animationDelay) {
+                    bubble.remove();
+                }
+            });
+        }, 6000);
+
+        // Show order modal
+        function showOrderModal() {
+            const modal = new bootstrap.Modal(document.getElementById('orderModal'));
+            modal.show();
+        }
+
+        // Add hover effects to cards
+        document.querySelectorAll('.feature-card, .testimonial-card, .step-card, .benefit-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Counter animation for remaining items
+        let remainingItems = 15;
+        setInterval(() => {
+            if (remainingItems > 5) {
+                remainingItems -= Math.floor(Math.random() * 2) + 1;
+                const counterElement = document.querySelector('.text-warning');
+                if (counterElement) {
+                    counterElement.innerHTML = `⚡ بقي ${remainingItems} جهاز فقط بهذا السعر المخفض!`;
+                }
+            }
+        }, 60000); // Update every minute
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Parallax effect for floating elements
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating-element, .bubble');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.2 + (index * 0.05);
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add typing effect to hero title
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            setTimeout(type, 1500); // Start after loading
+        }
+
+        // Initialize reveal animations
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.animate-on-scroll');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        document.addEventListener('DOMContentLoaded', revealOnScroll);
+
+        // Add shake animation to hero image on hover
+        document.querySelector('.hero-image img').addEventListener('mouseenter', function() {
+            this.style.animation = 'shake 0.5s ease-in-out, float 4s ease-in-out infinite';
+        });
+
+        document.querySelector('.hero-image img').addEventListener('mouseleave', function() {
+            this.style.animation = 'float 4s ease-in-out infinite';
+        });
+
+        // Add click tracking for analytics (placeholder)
+        document.querySelectorAll('a, button').forEach(element => {
+            element.addEventListener('click', function() {
+                console.log('Element clicked:', this.textContent || this.alt || 'Button');
+            });
+        });
+    </script>
+</body>
+</html>
